@@ -1,0 +1,72 @@
+# Video Anomaly Detection Project Configuration
+
+# Model configurations
+models:
+  cnn_lstm:
+    hidden_size: 256
+    num_layers: 2
+    dropout: 0.5
+    
+  efficientnet:
+    dropout: 0.5
+    
+  resnet3d:
+    dropout: 0.5
+
+# Training configurations
+training:
+  default:
+    num_epochs: 50
+    batch_size: 8
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    optimizer: adamw
+    scheduler: onecycle
+    patience: 10
+    grad_clip: 1.0
+    label_smoothing: 0.1
+    
+  quick_test:
+    num_epochs: 5
+    batch_size: 4
+    learning_rate: 0.001
+    
+  long_training:
+    num_epochs: 100
+    batch_size: 16
+    learning_rate: 0.0005
+    patience: 20
+
+# Data configurations
+data:
+  sequence_length: 16
+  val_split: 0.2
+  num_workers: 4
+  
+  # Data augmentation
+  augmentation:
+    random_horizontal_flip: 0.5
+    random_rotation: 15
+    color_jitter:
+      brightness: 0.1
+      contrast: 0.1
+      saturation: 0.1
+      hue: 0.1
+    random_grayscale: 0.1
+    gaussian_blur:
+      kernel_size: [5, 5]
+      sigma: [0.1, 2.0]
+    random_affine:
+      degrees: 0
+      translate: [0.1, 0.1]
+
+# Dataset paths (to be configured by user)
+paths:
+  train_dir: "path/to/train/data"
+  test_dir: "path/to/test/data"
+  output_dir: "results"
+  
+# Device configuration
+device:
+  use_cuda: true
+  mixed_precision: false
